@@ -16,6 +16,8 @@ final class DateConverter
     public const LANG_EN = 'en-US';
     public const LANG_NE = 'ne-NP';
 
+    private const BS_DATA_SHA256 = '079673a7dbc7cb68820911ceefbe86e9422ba52948c227a8fc5f4cc8ecadbfb3';
+
     private const BS_MONTHS = [
         'Baisakh',
         'Jestha',
@@ -308,6 +310,10 @@ final class DateConverter
 
         if ($json === false) {
             throw new RuntimeException('Unable to read BS calendar data.');
+        }
+
+        if (hash('sha256', $json) !== self::BS_DATA_SHA256) {
+            throw new RuntimeException('BS calendar data integrity check failed.');
         }
 
         $data = json_decode($json, true);
